@@ -250,7 +250,7 @@ public final class RepositoryFetchFunction implements SkyFunction {
         if (remoteRepoContentsCache != null) {
           try {
             if (remoteRepoContentsCache.lookupCache(
-                repositoryName, repoRoot, digestWriter.predeclaredInputHash, env.getListener())) {
+                env, repositoryName, repoRoot, digestWriter.predeclaredInputHash)) {
               env.getListener()
                   .handle(
                       Event.debug(
