@@ -549,7 +549,7 @@ public final class SpawnStrategyRegistry
           mnemonicToStrategies.build(),
           new StrategyRegexFilter(
               strategyMapper, strategyPolicy, filterToIdentifiers, filterToStrategies),
-          new StrategyPlatformFilter(strategyMapper, platformToStrategies.build()),
+          new StrategyPlatformFilter(platformToStrategies.build()),
           defaultStrategies,
           mnemonicToRemoteStrategies.build(),
           mnemonicToLocalStrategies.build(),
@@ -632,13 +632,10 @@ public final class SpawnStrategyRegistry
   }
 
   private static class StrategyPlatformFilter {
-    private final StrategyMapper strategyMapper;
     private final ImmutableListMultimap<Label, SpawnStrategy> platformToStrategies;
 
     private StrategyPlatformFilter(
-      StrategyMapper strategyMapper,
       ImmutableListMultimap<Label, SpawnStrategy> platformToStrategies) {
-      this.strategyMapper = strategyMapper;
       this.platformToStrategies = platformToStrategies;
     }
 
