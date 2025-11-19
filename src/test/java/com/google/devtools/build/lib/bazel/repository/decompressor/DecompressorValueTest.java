@@ -100,7 +100,7 @@ public class DecompressorValueTest {
     List<String> observedExtensions =
         Arrays.stream(formats.split(","))
             .map(String::strip)
-            .filter(s -> s.contains("\""))
+            .filter(s -> s.length() >= 2 && s.startsWith("\"") && s.endsWith("\""))
             .map(s -> s.substring(1, s.length() - 1))
             .toList();
 
