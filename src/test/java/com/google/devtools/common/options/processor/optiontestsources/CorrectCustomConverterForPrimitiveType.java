@@ -26,7 +26,7 @@ public class CorrectCustomConverterForPrimitiveType extends OptionsBase {
     defaultValue = "5",
     converter = Converters.RangeConverter.class,
     documentationCategory = OptionDocumentationCategory.UNCATEGORIZED,
-    effectTags = {OptionEffectTag.NO_OP}
+    effectTags = {OptionEffectTag.AFFECTS_OUTPUTS}
   )
   public int intInARange;
 }
